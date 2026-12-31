@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: supplychain-sentinel
+  profiles:
+    default: local
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+info:
+  app:
+    name: SupplyChain Sentinel
+    description: B2B supply-chain risk and invoice-control platform
