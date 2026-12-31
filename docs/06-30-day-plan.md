@@ -35,6 +35,11 @@ Daily engineering slot: one hour, scheduled between 10:00 AM and 4:00 PM IST.
 | 29 | Demo data, architecture diagram, screenshots | Portfolio presentation |
 | 30 | Release checklist, docs, retrospective | MVP release candidate |
 
+## Sprint progress
+- Day 1 foundation documents and Day 2 Spring Boot bootstrap are present on the feature branch.
+- Day 3 implementation is pushed: shared error response, centralized exception handling, focused HTTP error tests, and local/test profile configuration. GitHub Actions verification is pending; do not mark Day 3 complete until it passes.
+- Next implementation target after Day 3 verification: Day 4 MySQL and Docker Compose.
+
 ## Daily one-hour loop
 10 min review yesterday's work and acceptance criteria; 10 min design/threat/test refinement; 30 min implementation and tests; 10 min checks, docs, and feature-branch commit.
 
