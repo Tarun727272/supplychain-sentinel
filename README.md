@@ -20,6 +20,7 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [x] Threat model and security requirements
 - [x] Test strategy and 30-day delivery plan
 - [x] Spring Boot application bootstrap and health endpoint
+- [ ] Day 3: shared API error contract, package boundaries, and runtime profiles (implementation pushed; CI verification pending)
 - [ ] Authentication, roles, and supplier isolation
 - [ ] Procurement and invoice lifecycle
 - [ ] Reconciliation and exception workflow
@@ -32,14 +33,15 @@ Java 21, Spring Boot 3.x, Maven, Spring Web, Validation, Actuator. Planned: Spri
 
 ## Run locally
 Requires JDK 21 and Maven 3.9+.
-- Tests: mvn clean test
-- Start: mvn spring-boot:run
-- Health: GET http://localhost:8080/api/v1/health
+- Tests: `mvn clean test`
+- Verify: `mvn clean verify`
+- Start: `mvn spring-boot:run`
+- Health: `GET http://localhost:8080/api/v1/health`
 
 ## Repository map
-- docs/ — requirements, stories, architecture, threat model, test strategy, delivery plan, domain model.
-- src/main/java/ — application code.
-- src/test/java/ — automated tests.
+- `docs/` — requirements, stories, architecture, threat model, test strategy, delivery plan, domain model.
+- `src/main/java/` — application code.
+- `src/test/java/` — automated tests.
 
 ## Security and data boundaries
 All sample data is synthetic. No real payment rails, banks, sanctions/watchlists, or employer/customer systems are connected. Compliance screening is a configurable simulation, not legal screening or certification. Never commit credentials; use environment variables and keep local .env files untracked.
