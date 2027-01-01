@@ -1,0 +1,8 @@
+logging:
+  level:
+    com.tarun.supplychainsentinel: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: never
