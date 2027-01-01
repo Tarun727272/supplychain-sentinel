@@ -11,21 +11,11 @@
 ## Synthetic fixtures
 Use deterministic synthetic suppliers, buyers, users, POs, invoices, and screening fixtures. Never use employer or customer data.
 
-## Critical scenarios
-- Duplicate invoice submitted concurrently.
-- Invoice references a PO owned by another supplier.
-- Currency mismatch; quantity or price outside tolerance.
-- Invoice from inactive supplier.
-- Submitter attempts approval.
-- Reviewer invokes approver-only action.
-- Compliance flag remains unresolved.
-- Rejected invoice attempts APPROVED transition.
-- Supplier enumerates another supplier's identifiers.
-- Invalid/expired token or missing role.
-- Audit event exists for successful and rejected privileged operations.
-
 ## Day 4 datasource checks
 The Spring Boot context test activates the test profile, obtains a JDBC connection, verifies it is valid, and asserts that the database product is H2. This ensures routine Maven tests do not require Docker, a running MySQL server, or developer credentials. Compose syntax and actual MySQL readiness must additionally be checked with docker compose config --quiet and docker compose up -d mysql on a machine with Docker.
+
+## Day 5 migration checks
+The Flyway integration test runs the real versioned migration against the isolated H2 database in MySQL compatibility mode. It verifies that V1 is recorded and all three identity tables exist, then checks that duplicate usernames and orphaned user-role assignments are rejected by database constraints. CI executes these tests as part of Maven verify. A real MySQL migration smoke test remains part of the consolidated local verification.
 
 ## Quality gates
 Build and unit tests pass on every PR. Integration tests run against MySQL/Testcontainers. Security-critical tests are not skipped without documented reason. Coverage is tracked as a trend and does not replace business-rule coverage.

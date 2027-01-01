@@ -37,12 +37,13 @@ Daily engineering slot: one hour, scheduled between 10:00 AM and 4:00 PM IST.
 
 ## Sprint progress
 - [x] Day 1 foundation documents and Day 2 Spring Boot bootstrap.
-- [x] Day 3 shared error response, centralized exception handling, focused HTTP error tests, and local/test runtime profiles. GitHub Actions run #15 passed on the merge commit.
-- [ ] Day 4 MySQL 8.4 Compose service, loopback-only port binding, persistent volume, health check, environment-based local datasource, and isolated H2 test datasource. Implementation pushed; CI and local Docker verification pending.
-- Next target after Day 4 verification: Day 5 Flyway and initial versioned schema.
+- [x] Day 3 shared error response, centralized exception handling, focused HTTP error tests, and local/test runtime profiles. Java CI passed on the merged baseline.
+- [ ] Day 4 MySQL 8.4 Compose service, loopback-only port binding, persistent volume, health check, environment-based local datasource, and isolated H2 test datasource. PR CI passed; Docker Compose/MySQL smoke test is deferred to the consolidated local verification after the 30-day implementation.
+- [x] Day 5 Flyway dependency, V1 identity schema, migration history assertion, unique username and foreign-key negative tests. Java CI evidence is tracked in PR #2 after the Day 5 commit; real MySQL smoke verification is deferred to the final consolidated local checkout.
+- Next target: Day 6 user and role model, building on the V1 persistence schema.
 
 ## Daily one-hour loop
 10 min review yesterday's work and acceptance criteria; 10 min design/threat/test refinement; 30 min implementation and tests; 10 min checks, docs, and feature-branch commit.
 
 ## Delivery rules
-All feature work stays on feature branches; never push project changes directly to main. One logical change per commit. PRs include scope, implementation notes, tests, security impact, and limitations. No credentials, real customer data, or fabricated metrics. Carry unfinished work forward rather than rushing unsafe changes.
+All feature work stays on feature/day-01-foundation; keep pull requests open and do not merge until the full 30-day project is complete and the consolidated local verification is approved. One logical change per commit. PRs include scope, implementation notes, tests, security impact, and limitations. No credentials, real customer data, or fabricated metrics. Carry unfinished work forward rather than rushing unsafe changes.

@@ -2,7 +2,7 @@
 
 **Enterprise B2B supply-chain risk, invoice reconciliation, approval governance, and audit platform.**
 
-30-day portfolio MVP | Java 21 · Spring Boot · REST · MySQL · Security · Automated Testing
+30-day portfolio MVP | Java 21 · Spring Boot · REST · MySQL · Flyway · Security · Automated Testing
 
 SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding and purchase orders through invoice validation, exception review, approval governance, and audit reporting.
 
@@ -21,9 +21,10 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [x] Test strategy and 30-day delivery plan
 - [x] Spring Boot application bootstrap and health endpoint
 - [x] Day 3: shared API error contract, package boundaries, runtime profiles (GitHub Actions passed)
-- [ ] Day 4: MySQL Docker Compose and datasource configuration (implementation pushed; CI verification pending)
-- [ ] Day 5: Flyway migrations and initial schema
-- [ ] Authentication, roles, and supplier isolation
+- [ ] Day 4: MySQL Docker Compose and datasource configuration (PR CI passed; Docker smoke test deferred to final consolidated local verification)
+- [x] Day 5: Flyway V1 identity schema and migration/constraint tests (CI verification pending)
+- [ ] Day 6: user and role domain model
+- [ ] Authentication and supplier isolation
 - [ ] Procurement and invoice lifecycle
 - [ ] Reconciliation and exception workflow
 - [ ] Maker-checker approval controls
@@ -31,7 +32,7 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [ ] Audit and reporting modules
 
 ## Technology
-Java 21, Spring Boot 3.4.1, Maven, Spring Web, Validation, Actuator, JDBC, MySQL 8.4, H2 (test profile). Planned: Spring Security, JPA, Flyway, OpenAPI, Testcontainers, Docker, GitHub Actions.
+Java 21, Spring Boot 3.4.1, Maven, Spring Web, Validation, Actuator, JDBC, Flyway, MySQL 8.4, H2 (test profile). Planned: Spring Security, JPA, OpenAPI, Testcontainers, Docker, GitHub Actions.
 
 ## Run locally
 Requires JDK 21, Maven 3.9+, and Docker Desktop / Docker Engine with the Compose plugin.
@@ -40,7 +41,7 @@ Requires JDK 21, Maven 3.9+, and Docker Desktop / Docker Engine with the Compose
 2. Replace DB_PASSWORD and DB_ROOT_PASSWORD with unique local-only values. Do not commit .env.
 3. Start MySQL: `docker compose up -d mysql`.
 4. Check readiness: `docker compose ps` (wait until MySQL is healthy).
-5. Run tests: `mvn clean test` (the test profile uses isolated in-memory H2; it does not connect to local MySQL).
+5. Run tests: `mvn clean test` (the test profile uses isolated in-memory H2; Flyway migrations run against H2).
 6. Verify: `mvn clean verify`.
 7. Start the application: `mvn spring-boot:run`.
 8. Health: GET http://localhost:8080/api/v1/health.
@@ -51,14 +52,15 @@ The database port is bound to 127.0.0.1 only. The application uses the least-pri
 ## Repository map
 - docs/ — requirements, stories, architecture, threat model, test strategy, delivery plan, domain model.
 - src/main/java/ — application code.
+- src/main/resources/db/migration/ — ordered Flyway schema migrations.
 - src/test/java/ — automated tests.
 - compose.yaml — local MySQL infrastructure.
 
 ## Security and data boundaries
-All sample data is synthetic. No real payment rails, banks, sanctions/watchlists, or employer/customer systems are connected. Compliance screening is a configurable simulation, not legal screening or certification. Credentials are injected through an ignored local .env file; use unique local values and a secrets manager for shared environments. The Compose database port is loopback-only. The local profile disables MySQL TLS because the service is bound to the local host; this configuration is not suitable for remote or production deployments. Tests use H2 and never require developer MySQL credentials.
+All sample data is synthetic. No real payment rails, banks, sanctions/watchlists, or employer/customer systems are connected. Compliance screening is a configurable simulation, not legal screening or certification. Credentials are injected through an ignored local .env file; use unique local values and a secrets manager for shared environments. The Compose database port is loopback-only. The local profile disables MySQL TLS because the service is bound to the local host; this configuration is not suitable for remote or production deployments. Tests use H2 and never require developer MySQL credentials. V1 creates no users or privileged roles and does not implement authentication; password hashing and role assignment are later milestones.
 
 ## Engineering workflow
-Work is delivered through feature branches and pull requests. Commits describe intent and implementation. Pull requests include tests, security impact, and known limitations. Main is reserved for reviewed, stable changes.
+Work is delivered through feature branches and pull requests. Commits describe intent and implementation. Pull requests include tests, security impact, and known limitations. Keep project PRs open until the complete 30-day implementation and consolidated local verification are complete; do not merge individual day-level changes.
 
 ## Project documentation
 - [Business Requirements](docs/01-business-requirements.md)
