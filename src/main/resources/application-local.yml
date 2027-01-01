@@ -3,6 +3,8 @@ logging:
     com.tarun.supplychainsentinel: INFO
 
 spring:
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:supplychain_sentinel}?sslMode=DISABLED&connectionTimeZone=UTC
     username: ${DB_USERNAME}
