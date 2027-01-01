@@ -36,12 +36,13 @@ Daily engineering slot: one hour, scheduled between 10:00 AM and 4:00 PM IST.
 | 30 | Release checklist, docs, retrospective | MVP release candidate |
 
 ## Sprint progress
-- Day 1 foundation documents and Day 2 Spring Boot bootstrap are present on the feature branch.
-- Day 3 implementation is pushed: shared error response, centralized exception handling, focused HTTP error tests, and local/test profile configuration. GitHub Actions verification is pending; do not mark Day 3 complete until it passes.
-- Next implementation target after Day 3 verification: Day 4 MySQL and Docker Compose.
+- [x] Day 1 foundation documents and Day 2 Spring Boot bootstrap.
+- [x] Day 3 shared error response, centralized exception handling, focused HTTP error tests, and local/test runtime profiles. GitHub Actions run #15 passed on the merge commit.
+- [ ] Day 4 MySQL 8.4 Compose service, loopback-only port binding, persistent volume, health check, environment-based local datasource, and isolated H2 test datasource. Implementation pushed; CI and local Docker verification pending.
+- Next target after Day 4 verification: Day 5 Flyway and initial versioned schema.
 
 ## Daily one-hour loop
 10 min review yesterday's work and acceptance criteria; 10 min design/threat/test refinement; 30 min implementation and tests; 10 min checks, docs, and feature-branch commit.
 
 ## Delivery rules
-All feature work stays on feature branches; never push project changes directly to main. One logical change per commit. PRs include scope, implementation notes, test evidence, security impact, and limitations. No credentials, real customer data, or fabricated metrics. Carry unfinished work forward rather than rushing unsafe changes.
+All feature work stays on feature branches; never push project changes directly to main. One logical change per commit. PRs include scope, implementation notes, tests, security impact, and limitations. No credentials, real customer data, or fabricated metrics. Carry unfinished work forward rather than rushing unsafe changes.

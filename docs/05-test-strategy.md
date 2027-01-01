@@ -24,5 +24,8 @@ Use deterministic synthetic suppliers, buyers, users, POs, invoices, and screeni
 - Invalid/expired token or missing role.
 - Audit event exists for successful and rejected privileged operations.
 
+## Day 4 datasource checks
+The Spring Boot context test activates the test profile, obtains a JDBC connection, verifies it is valid, and asserts that the database product is H2. This ensures routine Maven tests do not require Docker, a running MySQL server, or developer credentials. Compose syntax and actual MySQL readiness must additionally be checked with docker compose config --quiet and docker compose up -d mysql on a machine with Docker.
+
 ## Quality gates
 Build and unit tests pass on every PR. Integration tests run against MySQL/Testcontainers. Security-critical tests are not skipped without documented reason. Coverage is tracked as a trend and does not replace business-rule coverage.
