@@ -2,6 +2,7 @@ package com.tarun.supplychainsentinel.identity.application;
 
 import com.tarun.supplychainsentinel.identity.domain.User;
 import java.util.Locale;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,7 +27,8 @@ public final class CredentialAuthenticationService {
     }
 
     public Optional<User> authenticate(String username, char[] rawPassword) {
-        if (username == null || username.isBlank() || rawPassword == null || rawPassword.length == 0) {
+        if (username == null || username.isBlank() || rawPassword == null || rawPassword.length == 0
+                || new String(rawPassword).getBytes(StandardCharsets.UTF_8).length > 72) {
             passwordEncoder.matches(rawPassword == null ? "" : new String(rawPassword), dummyPasswordHash);
             return Optional.empty();
         }
