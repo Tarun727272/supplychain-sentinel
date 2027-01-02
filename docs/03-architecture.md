@@ -30,6 +30,11 @@ Flyway is the schema source of truth. Versioned SQL migrations live under `src/m
 
 The database enforces uniqueness and referential integrity. Role assignment is not exposed as an API in this milestone. Password hashes are stored as opaque values; password hashing/authentication arrive in later identity milestones. No default users or privileged roles are seeded by the migration.
 
+## Identity domain model (Day 6)
+The `identity.domain` package contains immutable `User` and `Role` records and a `RoleCode` enum. The model normalizes usernames and email addresses, validates required fields and bounds, and defensively copies assigned roles. Role assignment/removal returns a new user aggregate, rejects conflicting role identifiers and invalid timestamps, and is idempotent for repeated assignments/removal. The role catalogue represents platform administration, buyer operations, finance review/approval, compliance analysis, audit read access, and supplier access.
+
+These are domain invariants, not a security boundary. No endpoint or service may trust a client-supplied role list; authorization must be derived from authenticated server-side identity and enforced in later milestones. Password hashes are opaque domain values; Day 6 does not implement password hashing or authentication.
+
 ## Local infrastructure
 The local MySQL 8.4 service is defined in compose.yaml and persists data in the named mysql_data volume. Its host port is bound to loopback only. The application datasource reads host, port, database, username, and password from environment variables; the local profile uses the non-root sentinel_app account. The test profile uses an in-memory H2 database and does not require Docker or developer credentials.
 
