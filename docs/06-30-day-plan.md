@@ -39,8 +39,9 @@ Daily engineering slot: one hour, scheduled between 10:00 AM and 4:00 PM IST.
 - [x] Day 1 foundation documents and Day 2 Spring Boot bootstrap.
 - [x] Day 3 shared error response, centralized exception handling, focused HTTP error tests, and local/test runtime profiles. Java CI passed on the merged baseline.
 - [ ] Day 4 MySQL 8.4 Compose service, loopback-only port binding, persistent volume, health check, environment-based local datasource, and isolated H2 test datasource. PR CI passed; Docker Compose/MySQL smoke test is deferred to the consolidated local verification after the 30-day implementation.
-- [x] Day 5 Flyway dependency, V1 identity schema, migration history assertion, unique username and foreign-key negative tests. Java CI evidence is tracked in PR #2 after the Day 5 commit; real MySQL smoke verification is deferred to the final consolidated local checkout.
-- Next target: Day 6 user and role model, building on the V1 persistence schema.
+- [x] Day 5 Flyway dependency, V1 identity schema, migration history assertion, unique username and foreign-key negative tests. Push CI #21 and PR CI #22 passed for the Day 5 commit; real MySQL smoke verification is deferred to the final consolidated local checkout.
+- [x] Day 6 immutable User and Role domain records, role catalogue, normalization and validation, immutable/idempotent role assignment/removal, and negative unit tests. CI verification for the Day 6 commits is pending.
+- Next target: Day 7 password hashing and authentication, with generic credential errors and negative login tests.
 
 ## Daily one-hour loop
 10 min review yesterday's work and acceptance criteria; 10 min design/threat/test refinement; 30 min implementation and tests; 10 min checks, docs, and feature-branch commit.
