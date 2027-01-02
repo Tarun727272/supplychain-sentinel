@@ -22,3 +22,7 @@ Focused JUnit tests cover required role fields, description bounds, username/ema
 
 ## Quality gates
 Build and unit tests pass on every PR. Integration tests run against MySQL/Testcontainers. Security-critical tests are not skipped without documented reason. Coverage is tracked as a trend and does not replace business-rule coverage.
+
+
+## Day 7 credential security checks
+BCrypt tests verify hashing, correct/incorrect password matching, empty/null input handling, minimum length, and the 72-byte maximum. Authentication tests verify username normalization, valid credentials, generic failure for unknown users and wrong passwords, disabled-account rejection, and missing-credential handling without a user lookup. These tests use synthetic identities and low BCrypt cost only in unit tests; application configuration uses cost 12. Timing equalization is best-effort and must be complemented by rate limiting, monitoring, and production load testing.
