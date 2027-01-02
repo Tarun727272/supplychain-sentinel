@@ -17,5 +17,8 @@ The Spring Boot context test activates the test profile, obtains a JDBC connecti
 ## Day 5 migration checks
 The Flyway integration test runs the real versioned migration against the isolated H2 database in MySQL compatibility mode. It verifies that V1 is recorded and all three identity tables exist, then checks that duplicate usernames and orphaned user-role assignments are rejected by database constraints. CI executes these tests as part of Maven verify. A real MySQL migration smoke test remains part of the consolidated local verification.
 
+## Day 6 identity domain checks
+Focused JUnit tests cover required role fields, description bounds, username/email normalization, invalid identity values, immutable role collections, role assignment/removal, idempotent repeated operations, conflicting role IDs, and invalid timestamps. These tests exercise domain invariants without starting Spring or connecting to a database. They do not replace later API-level authorization tests.
+
 ## Quality gates
 Build and unit tests pass on every PR. Integration tests run against MySQL/Testcontainers. Security-critical tests are not skipped without documented reason. Coverage is tracked as a trend and does not replace business-rule coverage.
