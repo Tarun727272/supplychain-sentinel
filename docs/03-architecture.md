@@ -51,3 +51,9 @@ Controllers contain no business rules. DTOs are separate from JPA entities. Auth
 
 ## Security limitations at this milestone
 The migration establishes persistence constraints, not authentication or authorization. Password hashing, role administration, tenant ownership checks, audit recording, production TLS, backup, monitoring, and secret management remain later work. No real customer data, payment rails, bank connectivity, or sanctions services are used.
+
+
+## Credential security foundation (Day 7)
+The identity application layer defines a read-only `UserLookupPort` and a `CredentialAuthenticationService`. Passwords are hashed with BCrypt cost 12 through Spring Security Crypto; raw passwords are not persisted. The password credential service enforces a 12–72 UTF-8-byte input boundary compatible with BCrypt's 72-byte limit. Authentication normalizes usernames, performs a dummy BCrypt comparison for missing/invalid accounts to reduce account-enumeration timing differences, rejects disabled users, and returns no authenticated user for all credential failures. The service returns the same generic message for invalid credentials.
+
+This is an application-layer foundation only. No HTTP login/registration endpoint, persistence adapter, session/JWT issuance, rate limiter, lockout policy, MFA, or route authorization is included. A real adapter must load only server-side persisted password hashes; request payloads must never supply roles or password hashes. JWT validation and server-side authorization are Day 8.
