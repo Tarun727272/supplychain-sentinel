@@ -20,11 +20,13 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [x] Threat model and security requirements
 - [x] Test strategy and 30-day delivery plan
 - [x] Spring Boot application bootstrap and health endpoint
-- [x] Day 3: shared API error contract, package boundaries, runtime profiles (GitHub Actions passed)
-- [ ] Day 4: MySQL Docker Compose and datasource configuration (PR CI passed; Docker smoke test deferred to final consolidated local verification)
-- [x] Day 5: Flyway V1 identity schema and migration/constraint tests (CI verification pending)
-- [ ] Day 6: user and role domain model
-- [ ] Authentication and supplier isolation
+- [x] Day 3: shared API error contract, package boundaries, runtime profiles
+- [ ] Day 4: MySQL Docker Compose and datasource configuration (Docker smoke test deferred to final consolidated local verification)
+- [x] Day 5: Flyway V1 identity schema and migration/constraint tests (push CI #21 and PR CI #22 passed)
+- [x] Day 6: immutable user and role domain model, role-assignment invariants, validation and negative unit tests
+- [ ] Day 7: password hashing and authentication
+- [ ] Day 8: JWT validation and role authorization
+- [ ] Supplier onboarding and tenant isolation
 - [ ] Procurement and invoice lifecycle
 - [ ] Reconciliation and exception workflow
 - [ ] Maker-checker approval controls
@@ -32,7 +34,7 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [ ] Audit and reporting modules
 
 ## Technology
-Java 21, Spring Boot 3.4.1, Maven, Spring Web, Validation, Actuator, JDBC, Flyway, MySQL 8.4, H2 (test profile). Planned: Spring Security, JPA, OpenAPI, Testcontainers, Docker, GitHub Actions.
+Java 21, Spring Boot 3.4.1, Maven, Spring Web, Validation, Actuator, JDBC, Flyway, MySQL 8.4, H2 (test profile). Planned: Spring Security, Spring Data JPA, OpenAPI, Testcontainers, Docker, GitHub Actions.
 
 ## Run locally
 Requires JDK 21, Maven 3.9+, and Docker Desktop / Docker Engine with the Compose plugin.
@@ -51,13 +53,13 @@ The database port is bound to 127.0.0.1 only. The application uses the least-pri
 
 ## Repository map
 - docs/ — requirements, stories, architecture, threat model, test strategy, delivery plan, domain model.
-- src/main/java/ — application code.
+- src/main/java/ — application code, including the identity domain model.
 - src/main/resources/db/migration/ — ordered Flyway schema migrations.
 - src/test/java/ — automated tests.
 - compose.yaml — local MySQL infrastructure.
 
 ## Security and data boundaries
-All sample data is synthetic. No real payment rails, banks, sanctions/watchlists, or employer/customer systems are connected. Compliance screening is a configurable simulation, not legal screening or certification. Credentials are injected through an ignored local .env file; use unique local values and a secrets manager for shared environments. The Compose database port is loopback-only. The local profile disables MySQL TLS because the service is bound to the local host; this configuration is not suitable for remote or production deployments. Tests use H2 and never require developer MySQL credentials. V1 creates no users or privileged roles and does not implement authentication; password hashing and role assignment are later milestones.
+All sample data is synthetic. No real payment rails, banks, sanctions/watchlists, or employer/customer systems are connected. Compliance screening is a configurable simulation, not legal screening or certification. Credentials are injected through an ignored local .env file; use unique local values and a secrets manager for shared environments. The Compose database port is loopback-only. The local profile disables MySQL TLS because the service is bound to the local host; this configuration is not suitable for remote or production deployments. Tests use H2 and never require developer MySQL credentials. V1 creates no users or privileged roles and does not implement authentication. The Day 6 domain model validates identity data and role assignments but is not an authorization boundary; password hashing and authenticated role enforcement are later milestones.
 
 ## Engineering workflow
 Work is delivered through feature branches and pull requests. Commits describe intent and implementation. Pull requests include tests, security impact, and known limitations. Keep project PRs open until the complete 30-day implementation and consolidated local verification are complete; do not merge individual day-level changes.
