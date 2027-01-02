@@ -36,3 +36,12 @@ Every protected endpoint has authorization tests; cross-supplier access is denie
 
 ## Limitations
 This is an educational threat model, not a penetration test, compliance audit, or proof of production security. The Day 4 local database configuration does not provide production TLS, backup, monitoring, or managed secret storage. No real sanctions data or payment execution is integrated.
+
+
+## Day 7 credential controls
+- Passwords are hashed with BCrypt (cost 12 in application configuration); never store or log raw credentials.
+- The password policy limits input to 12–72 UTF-8 bytes to avoid BCrypt's 72-byte truncation behavior.
+- Unknown-user and invalid-credential outcomes use a generic response; a dummy BCrypt comparison is used when no account is found or credentials are malformed.
+- Disabled accounts are rejected even when the supplied password is correct.
+- The credential service depends on a read-only user lookup port and does not trust roles from a request.
+- This milestone does not provide login HTTP routes, rate limiting, account lockout, MFA, JWT issuance, or authorization. Those remain explicit follow-up controls; generic messages and dummy comparison alone do not prevent brute force or guarantee constant-time behavior.
