@@ -24,6 +24,32 @@ class UserTest {
     }
 
     @Test
+    void defensivelyCopiesRoleCollectionAndExposesAnUnmodifiableSet() {
+        Role role = role(UUID.randomUUID(), RoleCode.AUDITOR);
+        java.util.Set<Role> initialRoles = new java.util.HashSet<>();
+        initialRoles.add(role);
+        User user = user("tarun.dev", "tarun@example.test", initialRoles);
+
+        initialRoles.clear();
+
+        assertThat(user.roles()).containsExactly(role);
+        assertThatThrownBy(() -> user.roles().add(role))
+                .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void rejectsDuplicateRoleIdsInInitialAssignments() {
+        UUID roleId = UUID.randomUUID();
+        Role first = role(roleId, RoleCode.AUDITOR);
+        Role conflicting = new Role(roleId, RoleCode.PLATFORM_ADMIN,
+                "Platform administration", CREATED);
+
+        assertThatThrownBy(() -> user("tarun.dev", "tarun@example.test",
+                Set.of(first, conflicting)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void assignsRoleWithoutMutatingOriginalAndRepeatedAssignmentIsIdempotent() {
         User original = user("tarun.dev", "tarun@example.test", Set.of());
         Role role = role(UUID.randomUUID(), RoleCode.BUYER_OPERATOR);
