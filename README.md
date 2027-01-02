@@ -24,7 +24,7 @@ SupplyChain Sentinel models a buyer/supplier workflow from supplier onboarding a
 - [ ] Day 4: MySQL Docker Compose and datasource configuration (Docker smoke test deferred to final consolidated local verification)
 - [x] Day 5: Flyway V1 identity schema and migration/constraint tests (push CI #21 and PR CI #22 passed)
 - [x] Day 6: immutable user and role domain model, role-assignment invariants, validation and negative unit tests
-- [x] Day 7: BCrypt password hashing, bounded password policy, credential authentication application service, generic failures, disabled-account rejection and negative tests (CI pending)
+- [x] Day 7: BCrypt password hashing, bounded password policy, credential authentication application service, generic failures, disabled-account rejection and negative tests (push CI #51 and PR CI #52 passed)
 
 - [ ] Day 8: JWT validation and role authorization
 - [ ] Supplier onboarding and tenant isolation
